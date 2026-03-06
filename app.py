@@ -1,10 +1,14 @@
 from flask import Flask, request, jsonify
+import os
 
 app = Flask(__name__)
 
+# In-memory storage
 students = []
 next_id = 1
 
+
+# Home Route
 @app.route('/')
 def home():
     return "Student API is running successfully"
@@ -67,5 +71,7 @@ def delete_student(id):
     return jsonify({"message": "Student deleted"}), 200
 
 
+# Important for Render deployment
 if __name__ == '__main__':
-    app.run(debug=True)
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host="0.0.0.0", port=port)
